@@ -694,6 +694,8 @@ footer.site-footer {
 </style>
 
 <meta charset="utf-8">
+<!-- hub: let the back strip skip this app's "Leave site?" check (must run before the app's own scripts) -->
+<script>window.addEventListener('beforeunload', function (e) { if (window.__hubLeaving) e.stopImmediatePropagation(); });</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#3d3567">
 <meta name="mobile-web-app-capable" content="yes">
@@ -33086,5 +33088,20 @@ window.__checkForUpdates = function(){
   });
   if (updateBtn) updateBtn.addEventListener('click', function () { window.__checkForUpdates(); });
   if (closeAppBtn) closeAppBtn.addEventListener('click', function () { window.__confirmAppClose(); });
+})();
+</script>
+<!-- MBA: a way back to the MBA home, shown only when this tab was opened from it -->
+<style>#mba-back{display:block;padding:6px 14px;font:600 13px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#2b2540;color:#fff;text-decoration:none}#mba-back:hover,#mba-back:focus-visible{background:#3d3567}@media print{#mba-back{display:none}}</style>
+<script>
+(function () {
+  try { if (sessionStorage.getItem('mba-home') !== '1') return; } catch (e) { return; }
+  var a = document.createElement('a');
+  a.id = 'mba-back'; a.href = '../'; a.textContent = '← MBA';
+  a.setAttribute('aria-label', 'Back to the MBA home');
+  a.addEventListener('click', function () {
+    window.__hubLeaving = true;          // read by the early script: skip "Leave site?" this once
+    setTimeout(function () { window.__hubLeaving = false; }, 1000);
+  });
+  document.body.insertBefore(a, document.body.firstChild);
 })();
 </script>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mba-study-guide-v1';
+const CACHE_NAME = 'mba-study-guide-mba-1';
 const SHELL = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -8,7 +8,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME && k.indexOf('mba-study-guide-') === 0) /* only this app's old caches: other sites share the origin */.map((k) => caches.delete(k)))
     )
   );
 });
